@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AJAYPAL PROPERTIES — Mohali Luxury Real Estate & Investments</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Serif) & Inter (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0A',
+            charcoal: '#141414',
+            alabaster: '#F5F2EB',
+            cream: '#EAE5D9',
+            gold: '#C9A86A',
+            goldMuted: '#9E7F47',
+            stone: '#8A857D',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Luxury Styling & Subtle Film Grain */
+    :root {
+      --bg-dark: #0A0A0A;
+      --bg-light: #F5F2EB;
+      --gold: #C9A86A;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #F5F2EB;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Editorial Grain Overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9A86A;
+    }
+
+    /* Preloader Animations */
+    #preloader {
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+    }
+    #preloader.loaded {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes expandLine {
+      0% { width: 0%; opacity: 0.3; }
+      100% { width: 100%; opacity: 1; }
+    }
+    .gold-loader-line {
+      animation: expandLine 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Hero Word Reveal */
+    .word-reveal {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+    .word-reveal > span {
+      display: inline-block;
+      transform: translateY(110%);
+      opacity: 0;
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+    }
+    .hero-ready .word-reveal > span {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+
+    /* Scroll Down Pulse Line */
+    @keyframes scrollDrop {
+      0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+      50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      51% { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+    .scroll-line-anim {
+      animation: scrollDrop 2.2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+    }
+
+    /* Scroll Viewport Reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animated Gold Underline */
+    .gold-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .gold-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0%;
+      height: 1px;
+      background-color: #C9A86A;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gold-underline:hover::after,
+    .gold-underline.active::after {
+      width: 100%;
+    }
+
+    /* Magnetic CTA Transition */
+    .magnetic-btn {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* Property Card Hover Effects */
+    .property-card .card-img {
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .property-card:hover .card-img {
+      transform: scale(1.06);
+    }
+    .property-card .gold-frame {
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      opacity: 0;
+    }
+    .property-card:hover .gold-frame {
+      opacity: 1;
+    }
+
+    /* Custom Gold Pulse for Floating Concierge */
+    @keyframes ringPulse {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .concierge-ring {
+      animation: ringPulse 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* Hide scrollbar for horizontal strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-obsidian text-alabaster selection:bg-gold selection:text-obsidian">
+
+  <!-- Subtle Grain Texture Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Branded Loading Screen -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-obsidian flex flex-col items-center justify-center px-6">
+    <div class="text-center">
+      <p class="font-serif text-3xl sm:text-5xl tracking-[0.22em] text-alabaster font-light uppercase">
+        Ajaypal Properties
+      </p>
+      <p class="font-sans text-[10px] sm:text-xs tracking-[0.45em] text-gold uppercase mt-3">
+        Mohali Real Estate Advisory
+      </p>
+      <div class="w-48 sm:w-64 h-[1px] bg-white/15 mx-auto mt-8 overflow-hidden">
+        <div class="h-full bg-gold gold-loader-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Minimal Luxury Header -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-transparent">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#hero" class="flex flex-col leading-none group">
+        <span class="font-serif text-xl sm:text-2xl tracking-[0.18em] text-alabaster uppercase">Ajaypal Properties</span>
+        <span class="font-sans text-[8px] sm:text-[9px] tracking-[0.38em] text-gold uppercase mt-1">Mohali Real Estate</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-9 text-[11px] uppercase tracking-[0.2em] text-alabaster/80">
+        <a href="#residences" class="gold-underline hover:text-alabaster transition-colors">01 Portfolio</a>
+        <a href="#locations" class="gold-underline hover:text-alabaster transition-colors">02 Mohali Zones</a>
+        <a href="#finder" class="gold-underline hover:text-alabaster transition-colors">03 ROI Quiz</a>
+        <a href="#statement" class="gold-underline hover:text-alabaster transition-colors">Advisory</a>
+        <a href="#testimonials" class="gold-underline hover:text-alabaster transition-colors">Stories</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <button id="header-compare-btn" onclick="openCompareModal()" class="hidden items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-gold border border-gold/40 px-3 py-2 hover:bg-gold hover:text-obsidian transition-colors">
+          Compare (<span id="header-compare-count">0</span>)
+        </button>
+        <button onclick="openAgentModal()" class="magnetic-btn text-[10px] sm:text-[11px] uppercase tracking-[0.2em] border border-gold text-alabaster px-4 sm:px-5 py-2.5 hover:bg-gold hover:text-obsidian transition-colors">
+          Enquire
+        </button>
+        <button id="mobile-menu-btn" aria-label="Toggle menu" class="lg:hidden p-2 text-alabaster hover:text-gold transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 16.5h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-obsidian/98 backdrop-blur-xl border-b border-gold/20 px-6 py-8">
+      <div class="flex flex-col gap-5 text-sm uppercase tracking-[0.22em]">
+        <a href="#residences" class="mobile-nav-link text-alabaster hover:text-gold py-1">01 Mohali Portfolio</a>
+        <a href="#locations" class="mobile-nav-link text-alabaster hover:text-gold py-1">02 Interactive Zones</a>
+        <a href="#statement" class="mobile-nav-link text-alabaster hover:text-gold py-1">Ajaypal Singh Sidhu</a>
+        <a href="#finder" class="mobile-nav-link text-alabaster hover:text-gold py-1">03 ROI Property Quiz</a>
+        <a href="#testimonials" class="mobile-nav-link text-alabaster hover:text-gold py-1">04 Client Stories</a>
+        <a href="#instagram" class="mobile-nav-link text-alabaster hover:text-gold py-1">Instagram @ajaypalproperties</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- A. Cinematic Full-Screen Hero Section -->
+  <section id="hero" class="relative w-full h-screen min-h-[680px] overflow-hidden flex items-end">
+    <!-- Parallax Architectural Image -->
+    <div id="hero-bg" class="absolute inset-0 w-full h-[118%] -top-[6%] bg-cover bg-center will-change-transform"
+      style="background-image: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=85');">
+    </div>
+    <!-- Subtle Dark Gradient Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-obsidian/30"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-obsidian/85 via-obsidian/30 to-transparent"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-16 sm:pb-24">
+      <!-- Animated Gold Indicator -->
+      <div class="inline-flex items-center gap-3 mb-6 sm:mb-8">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-gold"></span>
+        </span>
+        <span class="font-sans text-[10px] sm:text-xs uppercase tracking-[0.38em] text-gold">
+          Mohali Commercial &amp; Luxury Advisory
+        </span>
+      </div>
+
+      <!-- Oversized Animated Headline -->
+      <h1 class="font-serif font-light text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] leading-[0.95] tracking-[-0.02em] text-alabaster max-w-5xl">
+        <span class="word-reveal"><span style="transition-delay: 0.1s">Buy.</span></span>
+        <span class="word-reveal"><span style="transition-delay: 0.22s" class="italic text-gold/95">Sell.</span></span>
+        <span class="word-reveal"><span style="transition-delay: 0.34s">Invest</span></span><br/>
+        <span class="word-reveal"><span style="transition-delay: 0.46s">in</span></span>
+        <span class="word-reveal"><span style="transition-delay: 0.54s">Mohali.</span></span>
+      </h1>
+
+      <div class="mt-8 sm:mt-12 flex flex-col sm:flex-row sm:items-end justify-between gap-8 border-t border-gold/25 pt-6 sm:pt-8">
+        <div>
+          <p class="font-sans text-sm sm:text-base font-light text-alabaster/80 max-w-lg leading-relaxed">
+            Pre-leased Showrooms, SCOs, Commercial Plots, Residential Plots, Flats &amp; Kothis. Led by <span class="text-alabaster font-normal">Ajaypal Singh Sidhu</span>.
+          </p>
+          <div class="flex flex-wrap items-center gap-6 mt-4 text-[10px] uppercase tracking-[0.26em] text-gold/90">
+            <span>33.8K+ Instagram Community</span>
+            <span class="w-1 h-1 rounded-full bg-gold/50"></span>
+            <span>347+ Curated Posts</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-6">
+          <a href="#residences" class="magnetic-btn inline-flex items-center gap-3 bg-gold text-obsidian px-6 sm:px-8 py-3.5 text-[11px] uppercase tracking-[0.22em] font-medium hover:bg-alabaster transition-colors">
+            Explore Mohali Portfolio
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Elegant Scroll-Down Animation -->
+    <a href="#residences" aria-label="Scroll down" class="hidden sm:flex flex-col items-center gap-3 absolute right-10 bottom-10 z-20 text-gold/80 hover:text-gold transition-colors">
+      <span class="text-[9px] uppercase tracking-[0.35em] [writing-mode:vertical-lr]">Scroll</span>
+      <div class="w-[1px] h-16 bg-white/15 relative overflow-hidden">
+        <div class="w-full h-full bg-gold scroll-line-anim"></div>
+      </div>
+    </a>
+  </section>
+
+  <!-- B & C. Section 01: Curated Portfolio & Interactive Discovery (Warm Alabaster) -->
+  <section id="residences" class="bg-alabaster text-obsidian py-24 sm:py-32 lg:py-40 relative">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+
+      <!-- Editorial Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-obsidian/15 reveal-on-scroll">
+        <div>
+          <p class="font-sans text-[11px] uppercase tracking-[0.35em] text-goldMuted mb-4">01 / Curated Portfolio</p>
+          <h2 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-light leading-[1.02] tracking-tight">
+            Mohali <span class="italic">Investments</span>
+          </h2>
+        </div>
+        <div class="max-w-md">
+          <p class="text-sm font-light text-obsidian/70 leading-relaxed">
+            Explore high-yield leased showrooms, SCOs, residential plots, flats, and independent kothis across Mohali. Select any listing to inspect its gallery, compare options, or message Ajaypal Singh Sidhu directly on WhatsApp.
+          </p>
+          <p class="text-[10px] uppercase tracking-[0.18em] text-obsidian/50 mt-3 border-l-2 border-gold pl-3">
+            Note: Sample showcase entries below are editable placeholders reflecting your portfolio categories.
+          </p>
+        </div>
+      </div>
+
+      <!-- Smart Search & Category Filter Bar -->
+      <div class="mt-10 sm:mt-14 flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-obsidian/10 reveal-on-scroll">
+        <!-- Animated Category Selector -->
+        <div id="category-filters" class="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar pb-2 lg:pb-0">
+          <button data-category="All" class="cat-btn active gold-underline text-[11px] uppercase tracking-[0.22em] text-obsidian font-medium whitespace-nowrap">All</button>
+          <button data-category="Showroom" class="cat-btn gold-underline text-[11px] uppercase tracking-[0.22em] text-obsidian/55 hover:text-obsidian whitespace-nowrap">Leased Showrooms</button>
+          <button data-category="SCO" class="cat-btn gold-underline text-[11px] uppercase tracking-[0.22em] text-obsidian/55 hover:text-obsidian whitespace-nowrap">SCO</button>
+          <button data-category="Plot" class="cat-btn gold-underline text-[11px] uppercase tracking-[0.22em] text-obsidian/55 hover:text-obsidian whitespace-nowrap">Plots</button>
+          <button data-category="Flat" class="cat-btn gold-underline text-[11px] uppercase tracking-[0.22em] text-obsidian/55 hover:text-obsidian whitespace-nowrap">Flats</button>
+          <button data-category="Kothi" class="cat-btn gold-underline text-[11px] uppercase tracking-[0.22em] text-obsidian/55 hover:text-obsidian whitespace-nowrap">Kothi</button>
+        </div>
+
+        <!-- Smart Search Input -->
+        <div class="relative w-full lg:w-80">
+          <input id="property-search" type="text" placeholder="Search SCO, Showroom, 3 BHK, 150 Gaj..."
+            class="w-full bg-transparent border-b border-obsidian/30 focus:border-gold py-2.5 pl-7 pr-3 text-sm text-obsidian placeholder:text-obsidian/45 outline-none transition-colors" />
+          <svg class="w-4 h-4 text-obsidian/45 absolute left-0 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Asymmetrical Oversized Property Grid -->
+      <div id="property-grid" class="mt-14 grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-16 lg:gap-y-24">
+        <!-- Populated by JavaScript -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="property-empty" class="hidden text-center py-20">
+        <p class="font-serif text-3xl text-obsidian/70">No listings match your current filter.</p>
+        <button onclick="resetFilters()" class="mt-6 text-[11px] uppercase tracking-[0.22em] border border-obsidian px-6 py-3 hover:bg-obsidian hover:text-alabaster transition-colors">
+          Reset Search
+        </button>
+      </div>
+
+      <!-- Recently Viewed Strip (LocalStorage) -->
+      <div id="recently-viewed-section" class="hidden mt-24 pt-12 border-t border-obsidian/15">
+        <div class="flex items-center justify-between mb-6">
+          <p class="text-[11px] uppercase tracking-[0.3em] text-goldMuted">Recently Viewed On Your Device</p>
+          <button onclick="clearRecentlyViewed()" class="text-[10px] uppercase tracking-[0.2em] text-obsidian/50 hover:text-obsidian transition-colors">Clear History</button>
+        </div>
+        <div id="recently-viewed-list" class="flex gap-6 overflow-x-auto no-scrollbar pb-2"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- E. Section 02: Interactive Location Discovery (Obsidian Black) -->
+  <section id="locations" class="bg-obsidian text-alabaster py-24 sm:py-32 lg:py-40 border-t border-gold/15">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-white/10 reveal-on-scroll">
+        <div>
+          <p class="font-sans text-[11px] uppercase tracking-[0.35em] text-gold mb-4">02 / Spatial Discovery</p>
+          <h2 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-light leading-[1.02]">
+            Explore <span class="italic text-gold">Mohali Zones</span>
+          </h2>
+        </div>
+        <p class="text-sm font-light text-alabaster/65 max-w-md leading-relaxed">
+          Select an investment corridor below to preview a featured asset. Verified GPS coordinates can be linked as individual inventory goes live.
+        </p>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch reveal-on-scroll">
+        <!-- Interactive Architectural Zone Map Panel -->
+        <div class="lg:col-span-7 bg-charcoal border border-gold/20 p-6 sm:p-10 relative min-h-[400px] flex flex-col justify-between overflow-hidden">
+          <div class="absolute inset-0 opacity-15 pointer-events-none"
+            style="background-image: linear-gradient(to right, #C9A86A 1px, transparent 1px), linear-gradient(to bottom, #C9A86A 1px, transparent 1px); background-size: 48px 48px;">
+          </div>
+
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-[0.3em] text-gold">Conceptual Mohali Atlas</span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-alabaster/50">Click a marker to preview</span>
+          </div>
+
+          <!-- Interactive Markers Canvas -->
+          <div id="zone-markers" class="relative z-10 my-10 h-64 sm:h-72 w-full"></div>
+
+          <div class="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-white/10" id="zone-pills"></div>
+        </div>
+
+        <!-- Selected Zone Property Preview -->
+        <div id="zone-preview" class="lg:col-span-5 bg-charcoal/60 border border-white/10 flex flex-col justify-between"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F. Dramatic Luxury Brand Statement Section -->
+  <section id="statement" class="bg-obsidian text-alabaster py-24 sm:py-36 border-t border-gold/20 overflow-hidden">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-7 reveal-on-scroll">
+          <p class="font-sans text-[11px] uppercase tracking-[0.38em] text-gold mb-8">The Advisory</p>
+          <h2 class="font-serif font-light text-5xl sm:text-7xl lg:text-[5.5rem] leading-[0.98] tracking-tight text-alabaster">
+            DREAM BIGGER.<br/>
+            <span class="italic text-gold">INVEST SMART.</span>
+          </h2>
+          <div class="w-24 h-[1px] bg-gold my-10"></div>
+          <p class="font-sans text-base sm:text-lg font-light text-alabaster/75 max-w-xl leading-relaxed">
+            At Ajaypal Properties, we specialize in high-growth Mohali real estate—from pre-leased commercial showrooms and SCOs to residential plots, luxury flats, and independent kothis. Guided directly by <span class="text-alabaster">Ajaypal Singh Sidhu</span>, we focus on clarity, ROI, and long-term value.
+          </p>
+          <div class="mt-10 flex flex-wrap items-center gap-6">
+            <button onclick="openAgentModal()" class="magnetic-btn bg-gold text-obsidian px-7 py-3.5 text-[11px] uppercase tracking-[0.22em] font-medium hover:bg-alabaster transition-colors">
+              Connect With Ajaypal
+            </button>
+            <a href="https://instagram.com/ajaypalproperties" target="_blank" rel="noopener noreferrer" class="gold-underline text-[11px] uppercase tracking-[0.22em] text-alabaster/80 hover:text-gold transition-colors">
+              DM 'ROI' on @ajaypalproperties
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 reveal-on-scroll">
+          <div class="relative aspect-[4/5] overflow-hidden border border-gold/25">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85"
+              alt="Modern luxury architectural interior"
+              class="w-full h-full object-cover transition-transform duration-1000 hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/75 via-transparent to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+              <p class="font-serif italic text-2xl text-alabaster">Ajaypal Singh Sidhu</p>
+              <p class="text-[10px] uppercase tracking-[0.3em] text-gold mt-1">Mohali Real Estate · +91 87289 00037</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 03: Interactive 3-Step ROI Property Quiz (Warm Alabaster) -->
+  <section id="finder" class="bg-alabaster text-obsidian py-24 sm:py-32 lg:py-40">
+    <div class="max-w-[1100px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="text-center max-w-2xl mx-auto reveal-on-scroll">
+        <p class="font-sans text-[11px] uppercase tracking-[0.35em] text-goldMuted mb-4">03 / ROI Concierge</p>
+        <h2 class="font-serif text-5xl sm:text-6xl font-light leading-tight">
+          Find Your Next <span class="italic">Asset</span>
+        </h2>
+        <p class="text-sm font-light text-obsidian/70 mt-4 leading-relaxed">
+          Select your preferred asset class, Mohali goal, and investment horizon to receive curated matches and a direct WhatsApp consultation.
+        </p>
+      </div>
+
+      <!-- Quiz Card -->
+      <div class="mt-14 bg-white border border-obsidian/10 p-6 sm:p-12 shadow-[0_24px_80px_-24px_rgba(10,10,10,0.08)] reveal-on-scroll">
+        <div class="flex items-center justify-between mb-8 pb-5 border-b border-obsidian/10">
+          <div class="flex items-center gap-3">
+            <span id="quiz-step-label" class="text-[11px] uppercase tracking-[0.28em] text-goldMuted font-medium">Step 01 of 03</span>
+          </div>
+          <div class="flex gap-2">
+            <span id="qdot-1" class="w-8 h-[2px] bg-gold transition-colors"></span>
+            <span id="qdot-2" class="w-8 h-[2px] bg-obsidian/15 transition-colors"></span>
+            <span id="qdot-3" class="w-8 h-[2px] bg-obsidian/15 transition-colors"></span>
+          </div>
+        </div>
+
+        <div id="quiz-body" class="min-h-[260px]"></div>
+
+        <div id="quiz-footer" class="mt-10 pt-6 border-t border-obsidian/10 flex items-center justify-between">
+          <button id="quiz-prev" onclick="prevQuizStep()" class="text-[11px] uppercase tracking-[0.22em] text-obsidian/55 hover:text-obsidian disabled:opacity-30 transition-colors">
+            ← Previous
+          </button>
+          <button id="quiz-next" onclick="nextQuizStep()" class="magnetic-btn bg-obsidian text-alabaster px-8 py-3.5 text-[11px] uppercase tracking-[0.22em] hover:bg-gold hover:text-obsidian transition-colors">
+            Continue
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- G. Section 04: Editorial Testimonials (Obsidian Black) -->
+  <section id="testimonials" class="bg-obsidian text-alabaster py-24 sm:py-32 lg:py-40 border-t border-gold/20">
+    <div class="max-w-[1180px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 reveal-on-scroll">
+        <div>
+          <p class="font-sans text-[11px] uppercase tracking-[0.35em] text-gold mb-4">04 / Client Perspectives</p>
+          <h2 class="font-serif text-5xl sm:text-6xl font-light">Editorial <span class="italic">Stories</span></h2>
+        </div>
+        <span class="text-[10px] uppercase tracking-[0.22em] text-gold/80 border border-gold/30 px-3 py-1.5 self-start sm:self-auto">
+          Editable Placeholder — Sample Stories
+        </span>
+      </div>
+
+      <div class="border-t border-b border-gold/25 py-12 sm:py-16 relative reveal-on-scroll">
+        <div class="font-serif text-7xl sm:text-8xl text-gold/25 leading-none select-none mb-4">“</div>
+        <blockquote id="testimonial-quote" class="font-serif font-light text-2xl sm:text-4xl lg:text-[2.65rem] leading-[1.3] text-alabaster transition-opacity duration-500 max-w-4xl"></blockquote>
+        <div class="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <p id="testimonial-author" class="text-sm uppercase tracking-[0.22em] text-gold"></p>
+            <p id="testimonial-meta" class="text-xs font-light text-alabaster/55 mt-1"></p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="prevTestimonial()" aria-label="Previous testimonial" class="w-11 h-11 border border-gold/35 flex items-center justify-center hover:bg-gold hover:text-obsidian transition-colors">←</button>
+            <button onclick="nextTestimonial()" aria-label="Next testimonial" class="w-11 h-11 border border-gold/35 flex items-center justify-center hover:bg-gold hover:text-obsidian transition-colors">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram Integration Section -->
+  <section id="instagram" class="bg-charcoal text-alabaster py-24 sm:py-32 border-t border-white/10">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 reveal-on-scroll">
+        <div>
+          <p class="font-sans text-[11px] uppercase tracking-[0.35em] text-gold mb-3">33.8K+ Followers · Visual Journal</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-light">On Instagram <span class="italic text-gold">@ajaypalproperties</span></h2>
+        </div>
+        <a href="https://instagram.com/ajaypalproperties" target="_blank" rel="noopener noreferrer"
+          class="magnetic-btn inline-flex items-center gap-3 border border-gold/60 text-alabaster px-6 py-3 text-[11px] uppercase tracking-[0.22em] hover:bg-gold hover:text-obsidian transition-colors self-start sm:self-auto">
+          Visit Instagram
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 reveal-on-scroll">
+        <a href="https://instagram.com/ajaypalproperties" target="_blank" rel="noopener noreferrer" class="group relative aspect-square overflow-hidden bg-obsidian">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Mohali luxury showcase 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-obsidian/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="text-[10px] uppercase tracking-[0.28em] text-gold border border-gold px-4 py-2">View Post</span>
+          </div>
+        </a>
+        <a href="https://instagram.com/ajaypalproperties" target="_blank" rel="noopener noreferrer" class="group relative aspect-square overflow-hidden bg-obsidian">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Commercial showroom tower" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-obsidian/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="text-[10px] uppercase tracking-[0.28em] text-gold border border-gold px-4 py-2">View Post</span>
+          </div>
+        </a>
+        <a href="https://instagram.com/ajaypalproperties" target="_blank" rel="noopener noreferrer" class="group relative aspect-square overflow-hidden bg-obsidian">
+          <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80" alt="Modern residential kothi" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-obsidian/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="text-[10px] uppercase tracking-[0.28em] text-gold border border-gold px-4 py-2">View Post</span>
+          </div>
+        </a>
+        <a href="https://instagram.com/ajaypalproperties" target="_blank" rel="noopener noreferrer" class="group relative aspect-square overflow-hidden bg-obsidian">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Luxury residence facade" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-obsidian/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="text-[10px] uppercase tracking-[0.28em] text-gold border border-gold px-4 py-2">View Post</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- J. Unique Luxury Footer Closing Experience -->
+  <footer class="bg-obsidian text-alabaster pt-24 sm:pt-32 pb-12 border-t border-gold/30">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="pb-16 sm:pb-24 border-b border-white/10">
+        <p class="text-[11px] uppercase tracking-[0.38em] text-gold mb-6">Mohali Real Estate · DM 'ROI'</p>
+        <h2 class="font-serif font-light text-4xl sm:text-6xl lg:text-8xl leading-[0.98] tracking-tight max-w-5xl">
+          YOUR FUTURE STARTS WITH <span class="italic text-gold">THE RIGHT INVESTMENT.</span>
+        </h2>
+        <div class="mt-10">
+          <button onclick="openWhatsApp('ROI - Hello Ajaypal Singh Sidhu, I visited Ajaypal Properties website and would like to discuss Mohali real estate opportunities.')"
+            class="magnetic-btn inline-flex items-center gap-4 bg-gold text-obsidian px-8 sm:px-10 py-4 text-[11px] uppercase tracking-[0.25em] font-medium hover:bg-alabaster transition-colors">
+            Start WhatsApp Consultation
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
+        <div>
+          <p class="font-serif text-2xl tracking-[0.16em] uppercase">Ajaypal Properties</p>
+          <p class="text-[9px] uppercase tracking-[0.38em] text-gold mt-1">Mohali Real Estate</p>
+          <p class="text-xs font-light text-alabaster/55 mt-4 leading-relaxed">
+            Leased Showrooms, SCO, Commercial Plots, Residential Plots, Flats &amp; Kothis.
+          </p>
+        </div>
+
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.3em] text-gold mb-4">Navigation</p>
+          <ul class="space-y-2.5 text-xs text-alabaster/70 uppercase tracking-[0.16em]">
+            <li><a href="#residences" class="hover:text-gold transition-colors">01 Portfolio</a></li>
+            <li><a href="#locations" class="hover:text-gold transition-colors">02 Mohali Zones</a></li>
+            <li><a href="#finder" class="hover:text-gold transition-colors">03 ROI Quiz</a></li>
+            <li><a href="#statement" class="hover:text-gold transition-colors">Advisory</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.3em] text-gold mb-4">Direct Contact</p>
+          <p class="text-sm text-alabaster">Ajaypal Singh Sidhu</p>
+          <p class="text-xs text-alabaster/70 mt-1">WhatsApp / Phone: +91 87289 00037</p>
+          <p class="text-xs text-alabaster/60 mt-1">Location: Mohali, Punjab</p>
+        </div>
+
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.3em] text-gold mb-4">Connect</p>
+          <a href="https://instagram.com/ajaypalproperties" target="_blank" rel="noopener noreferrer" class="gold-underline text-xs uppercase tracking-[0.2em] text-alabaster/80 hover:text-gold">
+            Instagram — @ajaypalproperties
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] uppercase tracking-[0.22em] text-alabaster/45">
+        <p>© <span id="year"></span> Ajaypal Properties. All Rights Reserved.</p>
+        <p>Buy · Sell · Invest</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Compare Bar -->
+  <div id="compare-bar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 hidden items-center gap-4 bg-obsidian/95 backdrop-blur-md border border-gold/50 px-5 py-3 shadow-2xl">
+    <span class="text-[11px] uppercase tracking-[0.2em] text-alabaster">
+      <span id="compare-count" class="text-gold font-medium">0</span> Selected to Compare
+    </span>
+    <button onclick="openCompareModal()" class="bg-gold text-obsidian px-4 py-2 text-[10px] uppercase tracking-[0.2em] font-medium hover:bg-alabaster transition-colors">
+      Compare Now
+    </button>
+    <button onclick="clearCompare()" class="text-[10px] uppercase tracking-[0.2em] text-alabaster/60 hover:text-alabaster">Clear</button>
+  </div>
+
+  <!-- H. Signature Floating WhatsApp Concierge -->
+  <div class="fixed bottom-6 right-5 sm:right-8 z-40 flex flex-col items-end">
+    <!-- Popover Card -->
+    <div id="concierge-popover" class="hidden mb-4 w-72 bg-obsidian/98 backdrop-blur-xl border border-gold/40 p-5 shadow-2xl">
+      <div class="flex items-start justify-between pb-3 border-b border-white/10">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.28em] text-gold">Mohali Concierge</p>
+          <p class="font-serif text-xl text-alabaster mt-0.5">Ajaypal Singh Sidhu</p>
+        </div>
+        <button onclick="toggleConcierge()" class="text-alabaster/50 hover:text-gold text-lg leading-none">×</button>
+      </div>
+      <p class="text-xs font-light text-alabaster/70 mt-3 leading-relaxed">
+        Get pre-leased showroom yields, SCO options, and Mohali plot details directly on WhatsApp.
+      </p>
+      <button onclick="openWhatsApp('ROI - Hello Ajaypal Singh Sidhu, I would like to schedule a Mohali property consultation.')"
+        class="mt-4 w-full bg-gold text-obsidian py-3 text-[10px] uppercase tracking-[0.24em] font-medium hover:bg-alabaster transition-colors">
+        Message on WhatsApp
+      </button>
+    </div>
+
+    <!-- Floating Trigger -->
+    <button onclick="toggleConcierge()" aria-label="Open WhatsApp Concierge" class="relative group flex items-center gap-3 bg-obsidian border border-gold px-4 sm:px-5 py-3 shadow-2xl hover:bg-gold hover:text-obsidian transition-colors">
+      <span class="concierge-ring absolute inset-0 border border-gold pointer-events-none"></span>
+      <svg class="w-4 h-4 text-gold group-hover:text-obsidian transition-colors" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.93 11.93 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43Zm-8.46 18.36h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.89 9.89 0 0 1-1.52-5.3c0-5.48 4.46-9.94 9.95-9.94 2.66 0 5.15 1.03 7.03 2.91a9.87 9.87 0 0 1 2.91 7.03c0 5.48-4.46 9.94-9.95 9.94Z"/>
+      </svg>
+      <span class="hidden sm:inline text-[10px] uppercase tracking-[0.25em] text-alabaster group-hover:text-obsidian transition-colors">WhatsApp</span>
+    </button>
+  </div>
+
+  <!-- Full-Screen Property Detail Modal with Swipe Gallery -->
+  <div id="detail-modal" class="fixed inset-0 z-[70] hidden bg-obsidian/96 backdrop-blur-xl overflow-y-auto">
+    <div id="detail-content" class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14"></div>
+  </div>
+
+  <!-- Side-by-Side Compare Modal -->
+  <div id="compare-modal" class="fixed inset-0 z-[70] hidden bg-obsidian/95 backdrop-blur-xl overflow-y-auto p-5 sm:p-10">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex items-center justify-between pb-6 border-b border-gold/30 mb-8">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.3em] text-gold">Portfolio Comparison</p>
+          <h3 class="font-serif text-3xl sm:text-4xl text-alabaster mt-1">Compare Opportunities</h3>
+        </div>
+        <button onclick="closeCompareModal()" class="text-alabaster/70 hover:text-gold text-3xl leading-none px-2">×</button>
+      </div>
+      <div id="compare-table-container" class="overflow-x-auto"></div>
+    </div>
+  </div>
+
+  <!-- Direct Agent Contact Modal -->
+  <div id="agent-modal" class="fixed inset-0 z-[70] hidden bg-obsidian/90 backdrop-blur-md flex items-center justify-center p-5">
+    <div class="bg-charcoal border border-gold/40 max-w-md w-full p-8 relative">
+      <button onclick="closeAgentModal()" class="absolute top-5 right-5 text-alabaster/60 hover:text-gold text-2xl leading-none">×</button>
+      <p class="text-[10px] uppercase tracking-[0.35em] text-gold">Mohali Real Estate Advisory</p>
+      <h3 class="font-serif text-4xl text-alabaster mt-2">Ajaypal Singh Sidhu</h3>
+      <p class="text-xs uppercase tracking-[0.2em] text-alabaster/55 mt-1">Ajaypal Properties</p>
+      <div class="w-12 h-[1px] bg-gold my-6"></div>
+      <div class="space-y-3 text-sm text-alabaster/80">
+        <p><span class="text-gold/80 uppercase text-[10px] tracking-[0.2em] block">WhatsApp / Phone</span> +91 87289 00037</p>
+        <p><span class="text-gold/80 uppercase text-[10px] tracking-[0.2em] block">Specialization</span> Leased Showrooms · SCO · Plots · Flats · Kothi</p>
+        <p><span class="text-gold/80 uppercase text-[10px] tracking-[0.2em] block">Instagram</span> <a href="https://instagram.com/ajaypalproperties" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold">@ajaypalproperties</a></p>
+      </div>
+      <button onclick="openWhatsApp('ROI - Hello Ajaypal Singh Sidhu, I would like to enquire about Mohali real estate opportunities.')"
+        class="mt-8 w-full bg-gold text-obsidian py-3.5 text-[11px] uppercase tracking-[0.24em] font-medium hover:bg-alabaster transition-colors">
+        Enquire via WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIG & VERIFIED PROFILE DATA (Ajaypal Properties)
+    // =========================================================================
+    const WHATSAPP_NUMBER = '918728900037'; // Verified from Instagram bio
+
+    const PROPERTIES = [
+      {
+        id: 'ap-01',
+        name: 'Pre-Leased Commercial Showroom',
+        category: 'Showroom',
+        zone: 'Prime Mohali Commercial Belt',
+        locationLabel: 'Mohali — Main High-Street Corridor (Editable)',
+        config: '143 Sq. Yards',
+        area: 'Showroom + Land',
+        priceLabel: 'Rental Yield Opportunity',
+        gridClass: 'md:col-span-7',
+        aspect: 'aspect-[16/10]',
+        images: [
+          'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85'
+        ],
+        description: 'High-visibility commercial showroom asset designed for steady monthly rental income and long-term capital appreciation along Mohali’s premier retail corridor.',
+        features: ['Pre-Leased Potential', 'High-Street Frontage', 'Ample Visitor Parking', 'Strong Rental Yield']
+      },
+      {
+        id: 'ap-02',
+        name: '150 Gaj Residential Plot',
+        category: 'Plot',
+        zone: '15 Min from Chandigarh',
+        locationLabel: 'Mohali — Developing Residential Sector (Editable)',
+        config: '150 Sq. Yards',
+        area: 'Residential Plot',
+        priceLabel: 'Price on Request',
+        gridClass: 'md:col-span-5',
+        aspect: 'aspect-[4/5]',
+        images: [
+          'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85'
+        ],
+        description: 'Well-situated 150 gaj plot within easy reach of Chandigarh, ideal for building a bespoke modern family home or holding for steady appreciation.',
+        features: ['15 Min to Chandigarh', 'Gated Community', 'Wide Internal Roads', 'Ready for Registry']
+      },
+      {
+        id: 'ap-03',
+        name: 'Corner SCO Commercial Site',
+        category: 'SCO',
+        zone: 'Airport Road / Aerocity Corridor',
+        locationLabel: 'Mohali — High-Growth Business Hub (Editable)',
+        config: 'Commercial SCO',
+        area: 'Multi-Storey Potential',
+        priceLabel: 'Price on Request',
+        gridClass: 'md:col-span-5',
+        aspect: 'aspect-[4/5]',
+        images: [
+          'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85'
+        ],
+        description: 'Flagship Shop-Cum-Office plot positioned in Mohali’s rapidly expanding commercial belt, suited for corporate headquarters, retail brands, or rental portfolios.',
+        features: ['High Footfall Zone', 'Modern Infrastructure', 'Brand Visibility', 'Appreciation Corridor']
+      },
+      {
+        id: 'ap-04',
+        name: '3 BHK Luxury Flat · 275 Sq. Yard',
+        category: 'Flat',
+        zone: 'Premium Residential Hub',
+        locationLabel: 'Mohali — Modern Gated Society (Editable)',
+        config: '3 BHK · 275 Sq. Yard',
+        area: 'Spacious Floor Plan',
+        priceLabel: 'Starting ₹1 Cr (Editable)',
+        gridClass: 'md:col-span-7',
+        aspect: 'aspect-[16/10]',
+        images: [
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=85'
+        ],
+        description: 'Expansive 3 BHK modern residence offering generous natural light, contemporary finishes, and family-friendly amenities within a secure Mohali society.',
+        features: ['3 Spacious Bedrooms', 'Clubhouse & Security', 'Covered Parking', 'Modern Interiors']
+      },
+      {
+        id: 'ap-05',
+        name: 'Contemporary Independent Kothi',
+        category: 'Kothi',
+        zone: 'Elite Residential Sector',
+        locationLabel: 'Mohali — Quiet Tree-Lined Avenue (Editable)',
+        config: 'Independent Kothi',
+        area: 'Luxury Villa Living',
+        priceLabel: 'Price on Request',
+        gridClass: 'md:col-span-12',
+        aspect: 'aspect-[21/9]',
+        images: [
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=85',
+          'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=85'
+        ],
+        description: 'A signature independent kothi combining architectural presence with private family comfort—featuring double-height living spaces, warm lighting, and bespoke finishes.',
+        features: ['Independent Plot', 'Private Driveway', 'Designer Elevation', 'Spacious Terraces']
+      }
+    ];
+
+    const ZONES = [
+      { id: 'Prime Mohali Commercial Belt', label: '01 Showrooms', x: '22%', y: '34%', propertyId: 'ap-01' },
+      { id: '15 Min from Chandigarh', label: '02 Plots', x: '68%', y: '28%', propertyId: 'ap-02' },
+      { id: 'Airport Road / Aerocity Corridor', label: '03 SCO Belt', x: '44%', y: '68%', propertyId: 'ap-03' },
+      { id: 'Premium Residential Hub', label: '04 Flats & Kothis', x: '78%', y: '64%', propertyId: 'ap-04' }
+    ];
+
+    // Clearly marked editable placeholder testimonials
+    const TESTIMONIALS = [
+      {
+        quote: 'Ajaypal Singh Sidhu explains real Mohali market numbers clearly without pressure. Our showroom investment decision felt informed and transparent from day one.',
+        author: 'Sample Client Story — Editable Placeholder',
+        meta: 'Replace with verified commercial investor review'
+      },
+      {
+        quote: 'Finding the right plot near Chandigarh became effortless with Ajaypal Properties. Honest guidance, sharp local knowledge, and smooth coordination.',
+        author: 'Sample Client Story — Editable Placeholder',
+        meta: 'Replace with verified residential buyer review'
+      }
+    ];
+
+    // State
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let compareList = [];
+    let selectedZoneId = ZONES[0].id;
+    let currentGallery = { images: [], index: 0 };
+    let testimonialIndex = 0;
+    let quizStep = 1;
+    let quizAnswers = { type: 'Showroom', goal: 'Rental Income / ROI', timeline: 'Ready to Invest' };
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    function openWhatsApp(message) {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function toggleConcierge() {
+      document.getElementById('concierge-popover').classList.toggle('hidden');
+    }
+    function openAgentModal() {
+      document.getElementById('agent-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeAgentModal() {
+      document.getElementById('agent-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // PRELOADER & HERO
+    // =========================================================================
+    window.addEventListener('load', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('loaded');
+        document.getElementById('hero').classList.add('hero-ready');
+      }, 950);
+    });
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const header = document.getElementById('main-header');
+      if (y > 60) {
+        header.classList.add('bg-obsidian/92', 'backdrop-blur-md', 'border-gold/20');
+      } else {
+        header.classList.remove('bg-obsidian/92', 'backdrop-blur-md', 'border-gold/20');
+      }
+
+      const heroBg = document.getElementById('hero-bg');
+      if (heroBg && y < window.innerHeight * 1.2) {
+        heroBg.style.transform = `translateY(${y * 0.22}px)`;
+      }
+    });
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+    // =========================================================================
+    // PROPERTY GRID, SEARCH & FILTER
+    // =========================================================================
+    function renderProperties() {
+      const grid = document.getElementById('property-grid');
+      const empty = document.getElementById('property-empty');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = PROPERTIES.filter(p => {
+        const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+        const matchesSearch = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.locationLabel.toLowerCase().includes(q) ||
+          p.zone.toLowerCase().includes(q) ||
+          p.config.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map((p) => {
+        const isCompared = compareList.includes(p.id);
+        const colClass = filtered.length === PROPERTIES.length ? p.gridClass : 'md:col-span-6';
+        return `
+          <article class="property-card ${colClass} flex flex-col group">
+            <div class="relative overflow-hidden bg-obsidian ${p.aspect} cursor-pointer" onclick="openDetailModal('${p.id}')">
+              <img src="${p.images[0]}" alt="${p.name}" class="card-img w-full h-full object-cover" />
+              <div class="gold-frame absolute inset-3 border border-gold/80 pointer-events-none"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/75 via-transparent to-transparent opacity-70 group-hover:opacity-90 transition-opacity"></div>
+
+              <div class="absolute top-4 left-4 flex items-center gap-2">
+                <span class="bg-obsidian/85 backdrop-blur-sm text-gold text-[10px] uppercase tracking-[0.22em] px-3 py-1.5 border border-gold/30">${p.category}</span>
+              </div>
+
+              <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between text-alabaster translate-y-1 group-hover:translate-y-0 transition-transform">
+                <div>
+                  <p class="text-[10px] uppercase tracking-[0.25em] text-gold">${p.config} · ${p.area}</p>
+                  <p class="font-serif text-2xl sm:text-3xl font-light mt-1">${p.name}</p>
+                </div>
+                <span class="hidden sm:inline text-[10px] uppercase tracking-[0.22em] border-b border-gold pb-1">View</span>
+              </div>
+            </div>
+
+            <div class="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-obsidian/15 pb-5">
+              <div>
+                <p class="text-xs uppercase tracking-[0.18em] text-obsidian/60">${p.zone}</p>
+                <p class="text-sm font-medium text-obsidian mt-0.5">${p.priceLabel}</p>
+              </div>
+              <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="toggleCompare('${p.id}')" class="text-[10px] uppercase tracking-[0.18em] px-3 py-2 border transition-colors ${isCompared ? 'bg-obsidian text-gold border-obsidian' : 'border-obsidian/25 text-obsidian/75 hover:border-obsidian'}">
+                  ${isCompared ? '✓ Added' : '+ Compare'}
+                </button>
+                <button onclick="openWhatsApp('ROI - Hello Ajaypal Singh Sidhu, I am interested in ${p.name} (${p.config}, ${p.zone}). Please share details.')"
+                  class="text-[10px] uppercase tracking-[0.18em] bg-obsidian text-alabaster px-4 py-2 hover:bg-gold hover:text-obsidian transition-colors">
+                  WhatsApp
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.classList.remove('active', 'text-obsidian', 'font-medium');
+          b.classList.add('text-obsidian/55');
+        });
+        btn.classList.add('active', 'text-obsidian', 'font-medium');
+        btn.classList.remove('text-obsidian/55');
+        activeCategory = btn.dataset.category;
+        renderProperties();
+      });
+    });
+
+    document.getElementById('property-search').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProperties();
+    });
+
+    function resetFilters() {
+      activeCategory = 'All';
+      searchQuery = '';
+      document.getElementById('property-search').value = '';
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.category === 'All');
+        b.classList.toggle('text-obsidian', b.dataset.category === 'All');
+        b.classList.toggle('text-obsidian/55', b.dataset.category !== 'All');
+      });
+      renderProperties();
+    }
+
+    // =========================================================================
+    // RECENTLY VIEWED (localStorage)
+    // =========================================================================
+    function addRecentlyViewed(id) {
+      let list = JSON.parse(localStorage.getItem('ap_recent') || '[]');
+      list = [id, ...list.filter(x => x !== id)].slice(0, 4);
+      localStorage.setItem('ap_recent', JSON.stringify(list));
+      renderRecentlyViewed();
+    }
+
+    function clearRecentlyViewed() {
+      localStorage.removeItem('ap_recent');
+      renderRecentlyViewed();
+    }
+
+    function renderRecentlyViewed() {
+      const list = JSON.parse(localStorage.getItem('ap_recent') || '[]');
+      const sec = document.getElementById('recently-viewed-section');
+      const container = document.getElementById('recently-viewed-list');
+      if (list.length === 0) {
+        sec.classList.add('hidden');
+        return;
+      }
+      sec.classList.remove('hidden');
+      container.innerHTML = list.map(id => {
+        const p = PROPERTIES.find(x => x.id === id);
+        if (!p) return '';
+        return `
+          <button onclick="openDetailModal('${p.id}')" class="min-w-[230px] flex items-center gap-3 text-left bg-white border border-obsidian/10 p-2 hover:border-gold transition-colors">
+            <img src="${p.images[0]}" alt="${p.name}" class="w-16 h-14 object-cover" />
+            <div>
+              <p class="font-serif text-base leading-tight text-obsidian">${p.name}</p>
+              <p class="text-[10px] uppercase tracking-[0.18em] text-goldMuted mt-0.5">${p.config}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // COMPARE PROPERTIES
+    // =========================================================================
+    function toggleCompare(id) {
+      if (compareList.includes(id)) {
+        compareList = compareList.filter(x => x !== id);
+      } else if (compareList.length < 3) {
+        compareList.push(id);
+      }
+      updateCompareUI();
+      renderProperties();
+    }
+
+    function clearCompare() {
+      compareList = [];
+      updateCompareUI();
+      renderProperties();
+      closeCompareModal();
+    }
+
+    function updateCompareUI() {
+      const bar = document.getElementById('compare-bar');
+      const headerBtn = document.getElementById('header-compare-btn');
+      document.getElementById('compare-count').textContent = compareList.length;
+      document.getElementById('header-compare-count').textContent = compareList.length;
+      if (compareList.length > 0) {
+        bar.classList.remove('hidden');
+        bar.classList.add('flex');
+        headerBtn.classList.remove('hidden');
+        headerBtn.classList.add('inline-flex');
+      } else {
+        bar.classList.add('hidden');
+        bar.classList.remove('flex');
+        headerBtn.classList.add('hidden');
+        headerBtn.classList.remove('inline-flex');
+      }
+    }
+
+    function openCompareModal() {
+      const selected = compareList.map(id => PROPERTIES.find(p => p.id === id)).filter(Boolean);
+      const container = document.getElementById('compare-table-container');
+      if (selected.length === 0) return;
+
+      container.innerHTML = `
+        <table class="w-full min-w-[600px] text-left border-collapse">
+          <thead>
+            <tr class="border-b border-gold/30">
+              <th class="py-4 pr-4 text-[10px] uppercase tracking-[0.25em] text-gold">Attribute</th>
+              ${selected.map(p => `<th class="py-4 px-4"><img src="${p.images[0]}" class="w-full h-32 object-cover mb-3" /><p class="font-serif text-xl text-alabaster">${p.name}</p></th>`).join('')}
+            </tr>
+          </thead>
+          <tbody class="text-sm text-alabaster/80">
+            <tr class="border-b border-white/10"><td class="py-4 pr-4 text-xs uppercase tracking-[0.18em] text-alabaster/50">Category</td>${selected.map(p => `<td class="py-4 px-4">${p.category}</td>`).join('')}</tr>
+            <tr class="border-b border-white/10"><td class="py-4 pr-4 text-xs uppercase tracking-[0.18em] text-alabaster/50">Configuration</td>${selected.map(p => `<td class="py-4 px-4">${p.config}</td>`).join('')}</tr>
+            <tr class="border-b border-white/10"><td class="py-4 pr-4 text-xs uppercase tracking-[0.18em] text-alabaster/50">Type / Area</td>${selected.map(p => `<td class="py-4 px-4">${p.area}</td>`).join('')}</tr>
+            <tr class="border-b border-white/10"><td class="py-4 pr-4 text-xs uppercase tracking-[0.18em] text-alabaster/50">Corridor</td>${selected.map(p => `<td class="py-4 px-4">${p.zone}</td>`).join('')}</tr>
+            <tr class="border-b border-white/10"><td class="py-4 pr-4 text-xs uppercase tracking-[0.18em] text-alabaster/50">Highlights</td>${selected.map(p => `<td class="py-4 px-4 text-xs leading-relaxed">${p.features.join(' · ')}</td>`).join('')}</tr>
+            <tr><td class="py-5 pr-4"></td>${selected.map(p => `<td class="py-5 px-4"><button onclick="openWhatsApp('ROI - Hello Ajaypal Singh Sidhu, I am comparing options and would like details on ${p.name}.')" class="w-full bg-gold text-obsidian py-2.5 text-[10px] uppercase tracking-[0.2em] font-medium">Enquire</button></td>`).join('')}</tr>
+          </tbody>
+        </table>
+      `;
+      document.getElementById('compare-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCompareModal() {
+      document.getElementById('compare-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // FULL-SCREEN PROPERTY DETAIL MODAL + SWIPE GALLERY
+    // =========================================================================
+    function openDetailModal(id) {
+      const p = PROPERTIES.find(x => x.id === id);
+      if (!p) return;
+      addRecentlyViewed(id);
+      currentGallery = { images: p.images, index: 0 };
+
+      const content = document.getElementById('detail-content');
+      content.innerHTML = `
+        <div class="flex items-center justify-between pb-6 border-b border-gold/25 mb-8">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.3em] text-gold">${p.category} · ${p.zone}</p>
+            <h2 class="font-serif text-3xl sm:text-5xl text-alabaster mt-1">${p.name}</h2>
+          </div>
+          <button onclick="closeDetailModal()" aria-label="Close" class="text-alabaster/70 hover:text-gold text-4xl leading-none px-2">×</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-8">
+            <div id="gallery-touch" class="relative aspect-[16/10] bg-charcoal overflow-hidden border border-gold/20">
+              <img id="gallery-main-img" src="${p.images[0]}" alt="${p.name}" class="w-full h-full object-cover transition-opacity duration-300" />
+              <button onclick="shiftGallery(-1)" class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 bg-obsidian/80 border border-gold/40 text-alabaster hover:bg-gold hover:text-obsidian transition-colors">←</button>
+              <button onclick="shiftGallery(1)" class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 bg-obsidian/80 border border-gold/40 text-alabaster hover:bg-gold hover:text-obsidian transition-colors">→</button>
+            </div>
+            <div class="flex gap-3 mt-4 overflow-x-auto no-scrollbar">
+              ${p.images.map((img, i) => `
+                <button onclick="setGalleryImage(${i})" class="gallery-thumb w-24 h-16 overflow-hidden border ${i === 0 ? 'border-gold' : 'border-white/15'}">
+                  <img src="${img}" class="w-full h-full object-cover" />
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col justify-between bg-charcoal border border-white/10 p-6 sm:p-8">
+            <div>
+              <div class="grid grid-cols-2 gap-4 pb-6 border-b border-white/10">
+                <div><p class="text-[10px] uppercase tracking-[0.2em] text-gold">Config</p><p class="text-base mt-1">${p.config}</p></div>
+                <div><p class="text-[10px] uppercase tracking-[0.2em] text-gold">Format</p><p class="text-base mt-1">${p.area}</p></div>
+              </div>
+              <p class="text-sm font-light text-alabaster/75 leading-relaxed mt-6">${p.description}</p>
+              <p class="text-[10px] uppercase tracking-[0.25em] text-gold mt-6 mb-3">Key Highlights</p>
+              <ul class="space-y-2 text-xs text-alabaster/80">
+                ${p.features.map(f => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-gold"></span>${f}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/10 space-y-3">
+              <button onclick="openWhatsApp('ROI - Hello Ajaypal Singh Sidhu, I would like to arrange a site visit / details for ${p.name} (${p.config}, ${p.zone}).')"
+                class="w-full bg-gold text-obsidian py-3.5 text-[11px] uppercase tracking-[0.22em] font-medium hover:bg-alabaster transition-colors">
+                Enquire on WhatsApp
+              </button>
+              <button onclick="toggleCompare('${p.id}')" class="w-full border border-gold/40 text-alabaster py-3 text-[10px] uppercase tracking-[0.22em] hover:border-gold transition-colors">
+                Add / Remove Compare
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const touchEl = document.getElementById('gallery-touch');
+      let startX = 0;
+      touchEl.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+      touchEl.addEventListener('touchend', e => {
+        const diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 45) shiftGallery(diff < 0 ? 1 : -1);
+      }, { passive: true });
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function setGalleryImage(idx) {
+      currentGallery.index = idx;
+      const img = document.getElementById('gallery-main-img');
+      if (img) img.src = currentGallery.images[idx];
+      document.querySelectorAll('.gallery-thumb').forEach((t, i) => {
+        t.classList.toggle('border-gold', i === idx);
+        t.classList.toggle('border-white/15', i !== idx);
+      });
+    }
+
+    function shiftGallery(step) {
+      const len = currentGallery.images.length;
+      if (!len) return;
+      setGalleryImage((currentGallery.index + step + len) % len);
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // INTERACTIVE LOCATION DISCOVERY
+    // =========================================================================
+    function renderZones() {
+      const markers = document.getElementById('zone-markers');
+      const pills = document.getElementById('zone-pills');
+      const preview = document.getElementById('zone-preview');
+
+      markers.innerHTML = ZONES.map(z => {
+        const active = z.id === selectedZoneId;
+        return `
+          <button onclick="selectZone('${z.id}')" style="left:${z.x}; top:${z.y};"
+            class="absolute -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center">
+            <span class="w-4 h-4 rounded-full border-2 border-gold flex items-center justify-center ${active ? 'bg-gold scale-125' : 'bg-obsidian'} transition-all">
+              <span class="w-1.5 h-1.5 rounded-full ${active ? 'bg-obsidian' : 'bg-gold'}"></span>
+            </span>
+            <span class="mt-2 text-[9px] uppercase tracking-[0.2em] whitespace-nowrap px-2 py-1 bg-obsidian/90 border ${active ? 'border-gold text-gold' : 'border-white/15 text-alabaster/70'}">
+              ${z.label}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      pills.innerHTML = ZONES.map(z => `
+        <button onclick="selectZone('${z.id}')" class="text-[10px] uppercase tracking-[0.18em] px-3 py-1.5 border transition-colors ${z.id === selectedZoneId ? 'bg-gold text-obsidian border-gold' : 'border-white/15 text-alabaster/70 hover:border-gold'}">
+          ${z.id}
+        </button>
+      `).join('');
+
+      const activeZone = ZONES.find(z => z.id === selectedZoneId) || ZONES[0];
+      const prop = PROPERTIES.find(p => p.id === activeZone.propertyId) || PROPERTIES[0];
+
+      preview.innerHTML = `
+        <div class="relative aspect-[16/10] overflow-hidden">
+          <img src="${prop.images[0]}" alt="${prop.name}" class="w-full h-full object-cover" />
+          <div class="absolute top-4 left-4 bg-obsidian/85 text-gold text-[10px] uppercase tracking-[0.2em] px-3 py-1 border border-gold/30">${activeZone.label}</div>
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between flex-1">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.25em] text-gold">${prop.config} · ${prop.area}</p>
+            <h3 class="font-serif text-3xl text-alabaster mt-1">${prop.name}</h3>
+            <p class="text-xs font-light text-alabaster/70 mt-3 leading-relaxed">${prop.description}</p>
+          </div>
+          <div class="mt-6 flex items-center gap-3">
+            <button onclick="openDetailModal('${prop.id}')" class="flex-1 border border-gold text-alabaster py-3 text-[10px] uppercase tracking-[0.2em] hover:bg-gold hover:text-obsidian transition-colors">View Asset</button>
+            <button onclick="openWhatsApp('ROI - Hello Ajaypal Singh Sidhu, I am exploring ${activeZone.id} and would like details on ${prop.name}.')" class="flex-1 bg-gold text-obsidian py-3 text-[10px] uppercase tracking-[0.2em] font-medium hover:bg-alabaster transition-colors">WhatsApp</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectZone(id) {
+      selectedZoneId = id;
+      renderZones();
+    }
+
+    // =========================================================================
+    // 3-STEP ROI PROPERTY QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      const body = document.getElementById('quiz-body');
+      const label = document.getElementById('quiz-step-label');
+      const prevBtn = document.getElementById('quiz-prev');
+      const nextBtn = document.getElementById('quiz-next');
+      const footer = document.getElementById('quiz-footer');
+
+      [1, 2, 3].forEach(i => {
+        document.getElementById(`qdot-${i}`).className = `w-8 h-[2px] transition-colors ${i <= quizStep ? 'bg-gold' : 'bg-obsidian/15'}`;
+      });
+
+      if (quizStep === 1) {
+        label.textContent = 'Step 01 of 03 — Asset Class';
+        prevBtn.disabled = true;
+        footer.classList.remove('hidden');
+        nextBtn.textContent = 'Continue';
+        const types = ['Showroom', 'SCO', 'Plot', 'Flat', 'Kothi'];
+        body.innerHTML = `
+          <h3 class="font-serif text-3xl sm:text-4xl text-obsidian mb-8">Which Mohali asset class interests you?</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            ${types.map(t => `
+              <button onclick="quizAnswers.type='${t}'; renderQuiz();" class="p-5 border text-left transition-all ${quizAnswers.type === t ? 'border-gold bg-obsidian text-alabaster' : 'border-obsidian/15 hover:border-gold'}">
+                <span class="font-serif text-2xl">${t}</span>
+                <span class="block text-[10px] uppercase tracking-[0.22em] mt-1 ${quizAnswers.type === t ? 'text-gold' : 'text-obsidian/50'}">Select</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (quizStep === 2) {
+        label.textContent = 'Step 02 of 03 — Objective';
+        prevBtn.disabled = false;
+        footer.classList.remove('hidden');
+        nextBtn.textContent = 'Continue';
+        const goals = ['Rental Income / ROI', 'Capital Appreciation', 'End-Use Family Home', 'Business Expansion'];
+        body.innerHTML = `
+          <h3 class="font-serif text-3xl sm:text-4xl text-obsidian mb-8">What is your primary objective?</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${goals.map(g => `
+              <button onclick="quizAnswers.goal='${g}'; renderQuiz();" class="p-5 border text-left transition-all ${quizAnswers.goal === g ? 'border-gold bg-obsidian text-alabaster' : 'border-obsidian/15 hover:border-gold'}">
+                <span class="font-serif text-2xl">${g}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (quizStep === 3) {
+        label.textContent = 'Step 03 of 03 — Timeline';
+        prevBtn.disabled = false;
+        footer.classList.remove('hidden');
+        nextBtn.textContent = 'Reveal Matches';
+        const timelines = ['Ready to Invest', 'Within 1–3 Months', 'Exploring Market', 'Site Visit First'];
+        body.innerHTML = `
+          <h3 class="font-serif text-3xl sm:text-4xl text-obsidian mb-8">When are you planning to act?</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${timelines.map(tm => `
+              <button onclick="quizAnswers.timeline='${tm}'; renderQuiz();" class="p-5 border text-left transition-all ${quizAnswers.timeline === tm ? 'border-gold bg-obsidian text-alabaster' : 'border-obsidian/15 hover:border-gold'}">
+                <span class="font-serif text-2xl">${tm}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        label.textContent = 'Curated Match';
+        footer.classList.add('hidden');
+        const matches = PROPERTIES.filter(p => p.category === quizAnswers.type);
+        const rec = matches.length ? matches : PROPERTIES.slice(0, 2);
+        const waMsg = `ROI - Hello Ajaypal Singh Sidhu, I completed the Mohali ROI Quiz. Looking for: ${quizAnswers.type} | Goal: ${quizAnswers.goal} | Timeline: ${quizAnswers.timeline}. Please share current availability.`;
+        body.innerHTML = `
+          <div class="text-center max-w-xl mx-auto mb-8">
+            <h3 class="font-serif text-3xl sm:text-4xl text-obsidian">Your Mohali Shortlist</h3>
+            <p class="text-sm text-obsidian/65 mt-2">${quizAnswers.type} · ${quizAnswers.goal} · ${quizAnswers.timeline}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+            ${rec.map(p => `
+              <div class="border border-obsidian/15 p-3 flex items-center gap-4 bg-alabaster/40">
+                <img src="${p.images[0]}" class="w-24 h-20 object-cover" />
+                <div>
+                  <p class="font-serif text-xl text-obsidian">${p.name}</p>
+                  <p class="text-[10px] uppercase tracking-[0.2em] text-goldMuted">${p.config}</p>
+                  <button onclick="openDetailModal('${p.id}')" class="mt-2 text-[10px] uppercase tracking-[0.2em] underline hover:text-gold">View Details</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button onclick="openWhatsApp('${waMsg.replace(/'/g, "\\'")}')" class="w-full sm:w-auto bg-gold text-obsidian px-8 py-4 text-[11px] uppercase tracking-[0.24em] font-medium hover:bg-obsidian hover:text-alabaster transition-colors">
+              Send 'ROI' to Ajaypal on WhatsApp
+            </button>
+            <button onclick="quizStep=1; renderQuiz();" class="text-[11px] uppercase tracking-[0.2em] text-obsidian/60 hover:text-obsidian">Restart Quiz</button>
+          </div>
+        `;
+      }
+    }
+
+    function nextQuizStep() { quizStep = Math.min(4, quizStep + 1); renderQuiz(); }
+    function prevQuizStep() { quizStep = Math.max(1, quizStep - 1); renderQuiz(); }
+
+    // =========================================================================
+    // TESTIMONIALS
+    // =========================================================================
+    function renderTestimonial() {
+      const t = TESTIMONIALS[testimonialIndex];
+      const qEl = document.getElementById('testimonial-quote');
+      qEl.style.opacity = '0';
+      setTimeout(() => {
+        qEl.textContent = t.quote;
+        document.getElementById('testimonial-author').textContent = t.author;
+        document.getElementById('testimonial-meta').textContent = t.meta;
+        qEl.style.opacity = '1';
+      }, 220);
+    }
+    function nextTestimonial() { testimonialIndex = (testimonialIndex + 1) % TESTIMONIALS.length; renderTestimonial(); }
+    function prevTestimonial() { testimonialIndex = (testimonialIndex - 1 + TESTIMONIALS.length) % TESTIMONIALS.length; renderTestimonial(); }
+
+    // Initialize Everything
+    renderProperties();
+    renderRecentlyViewed();
+    renderZones();
+    renderQuiz();
+    renderTestimonial();
+  </script>
+</body>
+</html>
